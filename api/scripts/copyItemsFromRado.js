@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const Inventory = require('../models/Inventory');
 const User = require('../models/User');
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://STARFlip:admin@rblxroll.yngfjf8.mongodb.net/bloxbash?retryWrites=true&w=majority&appName=rblxroll';
+const MONGODB_URI = process.env.MONGODB_URI;
 
 async function copyItemsFromRado() {
   try {

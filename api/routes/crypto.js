@@ -3,7 +3,7 @@ const router = express.Router();
 const CryptoTransaction = require('../models/CryptoTransaction');
 const User = require('../models/User');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-change-in-production';
+const JWT_SECRET = require('../config/jwtSecret');
 
 // Apirone API Configuration
 const APIRONE_ACCOUNT = process.env.APIRONE_ACCOUNT || 'apr-c152d8021520acff10f96289c8e72206';

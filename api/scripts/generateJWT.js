@@ -3,8 +3,8 @@ const mongoose = require('mongoose');
 const User = require('../models/User');
 const jwt = require('jsonwebtoken');
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://STARFlip:admin@rblxroll.yngfjf8.mongodb.net/bloxbash?retryWrites=true&w=majority&appName=rblxroll';
-const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
+const MONGODB_URI = process.env.MONGODB_URI;
+const JWT_SECRET = require('../config/jwtSecret');
 
 async function generateJWT(username) {
   try {
@@ -44,5 +44,10 @@ async function generateJWT(username) {
   }
 }
 
-const username = process.argv[2] || 'bloxfruit_ihack';
+const username = process.argv[2];
+
+if (!MONGODB_URI || !username) {
+  throw new Error('Set MONGODB_URI and pass a username argument.');
+}
+
 generateJWT(username);

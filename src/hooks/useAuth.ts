@@ -66,7 +66,11 @@ export const useAuth = () => {
   };
 
   useEffect(() => {
-    fetchUser();
+    const initialFetch = window.setTimeout(() => {
+      void fetchUser();
+    }, 0);
+
+    return () => window.clearTimeout(initialFetch);
   }, []);
 
   return {

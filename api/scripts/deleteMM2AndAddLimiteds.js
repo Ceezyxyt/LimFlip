@@ -4,7 +4,7 @@ const Item = require('../models/Item');
 const Inventory = require('../models/Inventory');
 const Marketplace = require('../models/Marketplace');
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://STARFlip:admin@rblxroll.yngfjf8.mongodb.net/bloxbash?retryWrites=true&w=majority&appName=rblxroll';
+const MONGODB_URI = process.env.MONGODB_URI;
 
 // Rolimons API endpoints
 const ROLIMONS_ITEM_DETAILS_URL = 'https://www.rolimons.com/itemapi/itemdetails';

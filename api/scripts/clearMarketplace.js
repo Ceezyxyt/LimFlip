@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 const Marketplace = require('../models/Marketplace');
 require('dotenv').config();
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://STARFlip:admin@rblxroll.yngfjf8.mongodb.net/bloxbash?retryWrites=true&w=majority&appName=rblxroll';
+const MONGODB_URI = process.env.MONGODB_URI;
 
 async function clearMarketplace() {
   try {

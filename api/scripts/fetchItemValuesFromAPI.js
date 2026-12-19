@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const Item = require('../models/Item');
 const cheerio = require('cheerio');
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/bloxbashh';
+const MONGODB_URI = process.env.MONGODB_URI;
 
 // Supreme Value List
 const SUPREME_VALUE_LIST_BASE_URL = 'https://supremevaluelist.com/mm2/{}.html';

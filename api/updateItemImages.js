@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 const Item = require('./models/Item');
 
 // MongoDB connection
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://STARFlip:admin@rblxroll.yngfjf8.mongodb.net/bloxbash?retryWrites=true&w=majority&appName=bloxbashh';
+const MONGODB_URI = process.env.MONGODB_URI;
 
 // Function to convert item name to Supreme Values API format
 function convertToSupremeValuesFormat(itemName) {

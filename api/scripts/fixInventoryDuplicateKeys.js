@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 const Inventory = require('../models/Inventory');
 require('dotenv').config();
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://radovanladygaga:radovan2005@bloxbashh.9qkq0.mongodb.net/bloxbashh?retryWrites=true&w=majority&appName=bloxbashh';
+const MONGODB_URI = process.env.MONGODB_URI;
 
 async function fixInventoryDuplicateKeys() {
   try {

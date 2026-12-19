@@ -3,7 +3,7 @@ const User = require('../api/models/User');
 const noblox = require('noblox.js');
 
 // MongoDB connection
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://STARFlip:admin@rblxroll.yngfjf8.mongodb.net/bloxbash?retryWrites=true&w=majority&appName=bloxbashh';
+const MONGODB_URI = process.env.MONGODB_URI;
 
 async function updateAvatars() {
   try {

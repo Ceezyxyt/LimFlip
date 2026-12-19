@@ -50,24 +50,6 @@ const getPublicProfileDescription = async (userId) => {
   return descriptionMeta ? decodeHtmlEntities(descriptionMeta[1]).trim() : '';
 };
 
-const mockRobloxUsers = [
-  { username: 'RobloxDev', avatar: 'https://tr.rbxcdn.com/38c6edcb506ec7e0e3a6b2f8c7b3e5c0/420/420/Hat/Png', id: '1' },
-  { username: 'Builderman', avatar: 'https://tr.rbxcdn.com/38c6edcb506ec7e0e3a6b2f8c7b3e5c0/420/420/Hat/Png', id: '2' },
-  { username: 'NoobMaster', avatar: 'https://tr.rbxcdn.com/38c6edcb506ec7e0e3a6b2f8c7b3e5c0/420/420/Hat/Png', id: '3' },
-  { username: 'ProGamer123', avatar: 'https://tr.rbxcdn.com/38c6edcb506ec7e0e3a6b2f8c7b3e5c0/420/420/Hat/Png', id: '4' },
-  { username: 'CoolKid99', avatar: 'https://tr.rbxcdn.com/38c6edcb506ec7e0e3a6b2f8c7b3e5c0/420/420/Hat/Png', id: '5' },
-  { username: 'SpeedRunner', avatar: 'https://tr.rbxcdn.com/38c6edcb506ec7e0e3a6b2f8c7b3e5c0/420/420/Hat/Png', id: '6' },
-  { username: 'GameMaster', avatar: 'https://tr.rbxcdn.com/38c6edcb506ec7e0e3a6b2f8c7b3e5c0/420/420/Hat/Png', id: '7' },
-  { username: 'BlockBuilder', avatar: 'https://tr.rbxcdn.com/38c6edcb506ec7e0e3a6b2f8c7b3e5c0/420/420/Hat/Png', id: '8' },
-  { username: 'AdventureSeeker', avatar: 'https://tr.rbxcdn.com/38c6edcb506ec7e0e3a6b2f8c7b3e5c0/420/420/Hat/Png', id: '9' },
-  { username: 'PixelArtist', avatar: 'https://tr.rbxcdn.com/38c6edcb506ec7e0e3a6b2f8c7b3e5c0/420/420/Hat/Png', id: '10' },
-  { username: 'AmazingPlayer', avatar: 'https://tr.rbxcdn.com/38c6edcb506ec7e0e3a6b2f8c7b3e5c0/420/420/Hat/Png', id: '11' },
-  { username: 'AwesomeGamer', avatar: 'https://tr.rbxcdn.com/38c6edcb506ec7e0e3a6b2f8c7b3e5c0/420/420/Hat/Png', id: '12' },
-  { username: 'CoolBuilder', avatar: 'https://tr.rbxcdn.com/38c6edcb506ec7e0e3a6b2f8c7b3e5c0/420/420/Hat/Png', id: '13' },
-  { username: 'SuperDev', avatar: 'https://tr.rbxcdn.com/38c6edcb506ec7e0e3a6b2f8c7b3e5c0/420/420/Hat/Png', id: '14' },
-  { username: 'MegaPlayer', avatar: 'https://tr.rbxcdn.com/38c6edcb506ec7e0e3a6b2f8c7b3e5c0/420/420/Hat/Png', id: '15' },
-  { username: 'Radotron_0', avatar: 'https://tr.rbxcdn.com/38c6edcb506ec7e0e3a6b2f8c7b3e5c0/420/420/Hat/Png', id: '123456789' },
-];
 
 const searchRobloxUsers = async (query) => {
   if (!query || query.length < 3) {
@@ -90,12 +72,8 @@ const searchRobloxUsers = async (query) => {
             const robloxData = JSON.parse(data);
             
             if (robloxData.errors && robloxData.errors.length > 0) {
-              console.log('Roblox API returned errors:', JSON.stringify(robloxData.errors));
-              // Fallback to mock users if API fails
-              const filteredMock = mockRobloxUsers.filter(user => 
-                user.username.toLowerCase().includes(query.toLowerCase())
-              );
-              resolve(filteredMock.length > 0 ? filteredMock : []);
+              console.error('Roblox user search failed:', robloxData.errors);
+              resolve([]);
               return;
             }
             
@@ -205,24 +183,12 @@ const checkUsernameExists = async (username) => {
             }
           } catch (parseError) {
             console.error('Error parsing Roblox API response:', parseError);
-            // Fallback to mock users
-            const mockUser = mockRobloxUsers.find(u => u.username.toLowerCase() === username.toLowerCase());
-            if (mockUser) {
-              resolve({ exists: true, userId: mockUser.id });
-            } else {
-              reject(new Error('Error checking username'));
-            }
+            reject(new Error('Error checking username'));
           }
         });
       }).on('error', (err) => {
         console.error('Error calling Roblox API:', err);
-        // Fallback to mock users
-        const mockUser = mockRobloxUsers.find(u => u.username.toLowerCase() === username.toLowerCase());
-        if (mockUser) {
-          resolve({ exists: true, userId: mockUser.id });
-        } else {
-          reject(new Error('Error checking username'));
-        }
+        reject(new Error('Error checking username'));
       });
 
       robloxReq.write(postData);
@@ -230,12 +196,7 @@ const checkUsernameExists = async (username) => {
     });
   } catch (error) {
     console.error('Check username error:', error);
-    // Fallback to mock users
-    const mockUser = mockRobloxUsers.find(u => u.username.toLowerCase() === username.toLowerCase());
-    if (mockUser) {
-      return { exists: true, userId: mockUser.id };
-    }
-    throw new Error('Internal server error');
+    throw new Error('Unable to verify Roblox username');
   }
 };
 
@@ -269,6 +230,5 @@ module.exports = {
   searchRobloxUsers,
   checkUsernameExists,
   getUserDescription,
-  getPublicProfileDescription,
-  mockRobloxUsers
+  getPublicProfileDescription
 };

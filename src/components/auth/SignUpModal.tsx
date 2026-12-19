@@ -26,13 +26,17 @@ export default function SignUpModal({ isOpen = false, onClose }: SignUpModalProp
     : `https://www.roblox.com/search/users?keyword=${encodeURIComponent(username.trim())}`;
 
   useEffect(() => {
+    const timers: number[] = [];
+
     if (isOpen) {
-      setShouldRender(true);
-      setTimeout(() => setIsVisible(true), 10);
+      timers.push(window.setTimeout(() => setShouldRender(true), 0));
+      timers.push(window.setTimeout(() => setIsVisible(true), 10));
     } else {
-      setIsVisible(false);
-      setTimeout(() => setShouldRender(false), 150);
+      timers.push(window.setTimeout(() => setIsVisible(false), 0));
+      timers.push(window.setTimeout(() => setShouldRender(false), 150));
     }
+
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
   }, [isOpen]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -120,7 +124,6 @@ export default function SignUpModal({ isOpen = false, onClose }: SignUpModalProp
         // Store only token
         localStorage.setItem('token', data.token);
         
-        console.log('Stored token:', data.token);
 
         // Close modal
         onClose?.();
@@ -1381,7 +1384,7 @@ export default function SignUpModal({ isOpen = false, onClose }: SignUpModalProp
                 color: '#B0B5CE',
               }}
             >
-              Save your profile, then click "Verify" below
+              Save your profile, then click &quot;Verify&quot; below
             </span>
           </div>
 

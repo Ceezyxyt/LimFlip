@@ -6,7 +6,7 @@ const Coinflip = require('../models/Coinflip');
 const Inventory = require('../models/Inventory');
 
 const router = express.Router();
-const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-change-in-production';
+const JWT_SECRET = require('../config/jwtSecret');
 
 // Get io instance from server (will be set by server.js)
 let io;

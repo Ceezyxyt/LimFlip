@@ -2,7 +2,7 @@ require('dotenv').config();
 const mongoose = require('mongoose');
 const Item = require('../models/Item');
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://STARFlip:admin@rblxroll.yngfjf8.mongodb.net/bloxbash?retryWrites=true&w=majority&appName=rblxroll';
+const MONGODB_URI = process.env.MONGODB_URI;
 
 // Load MM2 items data
 const fs = require('fs');

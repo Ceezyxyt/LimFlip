@@ -20,7 +20,7 @@ const messagesRoutes = require('./routes/messages');
 const cryptoRoutes = require('./routes/crypto');
 const { router: upgraderRoutes, setIo: setUpgraderIo } = require('./routes/upgrader');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-change-in-production';
+const JWT_SECRET = require('./config/jwtSecret');
 
 const app = express();
 const PORT = process.env.PORT || 3001;

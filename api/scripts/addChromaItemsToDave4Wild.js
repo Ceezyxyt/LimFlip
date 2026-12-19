@@ -4,7 +4,7 @@ const Inventory = require('../models/Inventory');
 const Item = require('../models/Item');
 require('dotenv').config();
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://radovanladygaga:radovan2005@bloxbashh.9qkq0.mongodb.net/bloxbashh?retryWrites=true&w=majority&appName=bloxbashh';
+const MONGODB_URI = process.env.MONGODB_URI;
 
 function generateUniqueId() {
   return `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
